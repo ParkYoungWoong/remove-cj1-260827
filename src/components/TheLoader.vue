@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 객체 구조분해 할당
-const { color = 'orange', size = 26, weight = 6 } = defineProps<{
+const { color = '#e96900', size = 26, weight = 6 } = defineProps<{
   color?: string
   size?: number
   weight?: number
@@ -8,7 +8,7 @@ const { color = 'orange', size = 26, weight = 6 } = defineProps<{
 </script>
 
 <template>
-  <div class="hloader" :style="{
+  <div class="hloader" role="status" aria-label="불러오는 중" :style="{
     '--hloader-color': color,
     '--hloader-size': size + 'px',
     '--hloader-weight': weight + 'px'
@@ -33,5 +33,10 @@ const { color = 'orange', size = 26, weight = 6 } = defineProps<{
 @keyframes hloader {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hloader {
+    --hloader-duration: 2.4s;
+  }
 }
 </style>
